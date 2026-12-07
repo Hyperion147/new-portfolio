@@ -1,12 +1,24 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { flushSync } from "react-dom";
 import { FiMoon, FiSun } from "react-icons/fi";
 
+const subscribeToTheme = (onChange) => {
+    const observer = new MutationObserver(onChange);
+    observer.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ["class"],
+    });
+    return () => observer.disconnect();
+};
+
+const getTheme = () => document.documentElement.classList.contains("dark");
+const getServerTheme = () => null;
+
 const ToggleDark = () => {
-    const [isDark, setIsDark] = useState(null);
+    const isDark = useSyncExternalStore(subscribeToTheme, getTheme, getServerTheme);
     const toggleRef = useRef(null);
 
     useEffect(() => {
@@ -16,8 +28,6 @@ const ToggleDark = () => {
         ).matches;
         const dark =
             savedTheme === "dark" || (!savedTheme && systemPrefersDark);
-        setIsDark(dark);
-
         if (dark) {
             document.documentElement.classList.add("dark");
         } else {
@@ -36,7 +46,6 @@ const ToggleDark = () => {
             !document.startViewTransition ||
             window.matchMedia("(prefers-reduced-motion: reduce)").matches
         ) {
-            setIsDark(newIsDark);
             updateTheme(newIsDark);
             return;
         }
@@ -46,7 +55,6 @@ const ToggleDark = () => {
         const transition = document.startViewTransition(() => {
             flushSync(() => {
                 root.classList.add("theme-pixel-wave");
-                setIsDark(newIsDark);
                 updateTheme(newIsDark);
             });
         });

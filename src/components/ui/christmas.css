@@ -5,7 +5,7 @@ html[data-season="christmas"] {
     --border: #c2d5dd;
     --primary: #215643;
     --ring: #a94d56;
-    --christmas-trim: #4f8270;
+    --season-trim: #4f8270;
     --christmas-selection: #922f41;
 }
 
@@ -16,7 +16,7 @@ html[data-season="christmas"].dark {
     --border: #36514a;
     --primary: #b6e1cd;
     --ring: #e1959e;
-    --christmas-trim: #8dbca7;
+    --season-trim: #8dbca7;
     --christmas-selection: #8c3546;
 }
 
@@ -25,23 +25,13 @@ html[data-season="christmas"] ::selection {
     color: white;
 }
 
-html[data-season="christmas"] .portfolio-card {
-    background-color: var(--card);
-    border-color: var(--border);
-}
-
-html[data-season="christmas"] .portfolio-card > .corner-line {
-    background-color: var(--christmas-trim);
-}
-
 html[data-season="christmas"] .desktop-nav {
-    border-color: var(--border);
-    top: 2.5rem;
+    top: 1.75rem;
 }
 
 @media (width < 48rem) {
     html[data-season="christmas"] body {
-        padding-top: 1.75rem;
+        padding-top: 0.75rem;
     }
 }
 
@@ -106,19 +96,19 @@ html[data-season="christmas"].dark .christmas-lights {
     inset: 0 0 auto;
     z-index: 15;
     grid-template-columns: repeat(5, minmax(0, 1fr));
-    height: 2.5rem;
+    height: 2rem;
     background: linear-gradient(to bottom, #0b1715e8, #10211cb3 42%, transparent);
 }
 
 .christmas-strand {
     position: relative;
-    height: 20px;
+    height: 17px;
 }
 
 .christmas-strand::before {
     content: "";
     position: absolute;
-    inset: -18px -1px 0;
+    inset: -15px -1px 0;
     border: 2px solid #31493e;
     border-radius: 50%;
     clip-path: inset(50% 0 0);
