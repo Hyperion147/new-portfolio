@@ -1,6 +1,4 @@
-"use client";
-
-import { useEffect, type CSSProperties } from "react";
+import type { CSSProperties } from "react";
 import "./christmas.css";
 
 const snowflakes = Array.from({ length: 24 }, (_, index) => {
@@ -20,24 +18,14 @@ const snowflakes = Array.from({ length: 24 }, (_, index) => {
 
 const bulbColors = ["#ff6976", "#ffc76a", "#6de2ab", "#7fc8ff", "#f0a6ff"];
 const bulbPositions = [
-    { x: 12, y: 11, angle: 19 },
-    { x: 31, y: 16, angle: 8 },
-    { x: 50, y: 17, angle: -3 },
-    { x: 69, y: 16, angle: -10 },
-    { x: 88, y: 11, angle: -20 },
+    { x: 12, y: 9, angle: 19 },
+    { x: 31, y: 13, angle: 8 },
+    { x: 50, y: 14, angle: -3 },
+    { x: 69, y: 13, angle: -10 },
+    { x: 88, y: 9, angle: -20 },
 ];
 
 export default function ChristmasDecorations() {
-    useEffect(() => {
-        // The root can be replaced if React needs to recover during hydration.
-        const { dataset } = document.documentElement;
-        if (new Date().getMonth() === 11) {
-            dataset.season = "christmas";
-        } else {
-            delete dataset.season;
-        }
-    }, []);
-
     return (
         <div className="christmas-decorations" aria-hidden="true">
             <div className="christmas-snow">

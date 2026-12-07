@@ -7,6 +7,8 @@ import CursorWrapper from "@/components/ui/CursorWrapper";
 import { Geist } from "next/font/google";
 import { cn } from "@/lib/utils";
 import ChristmasDecorations from "@/components/ui/ChristmasDecorations";
+import SeasonalDecorations from "@/components/ui/SeasonalDecorations";
+import { previewMonthParam, seasonMonthFormat, seasonsByMonth } from "@/lib/season";
 
 const geist = Geist({subsets:['latin'],variable:'--font-sans'});
 
@@ -129,9 +131,10 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{
             __html: `
               (function() {
-                if (new Date().getMonth() === 11) {
-                  document.documentElement.dataset.season = 'christmas';
-                }
+                const month = new Intl.DateTimeFormat('en-US', ${JSON.stringify(seasonMonthFormat)}).format(new Date());
+                const previewMonth = Number(new URLSearchParams(location.search).get(${JSON.stringify(previewMonthParam)}));
+                const seasons = ${JSON.stringify(seasonsByMonth)};
+                document.documentElement.dataset.season = seasons[previewMonth - 1] ?? seasons[Number(month) - 1];
 
                 const savedTheme = localStorage.getItem('theme');
                 const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -148,6 +151,7 @@ export default function RootLayout({
         <JSONLD />
       </head>
       <body className="overflow-x-hidden" suppressHydrationWarning>
+        <SeasonalDecorations />
         <ChristmasDecorations />
         <CursorWrapper />
         <Toaster position="top-right" />
