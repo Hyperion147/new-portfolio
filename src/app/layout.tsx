@@ -6,6 +6,7 @@ import JSONLD from "@/components/utils/JSONLD";
 import CursorWrapper from "@/components/ui/CursorWrapper";
 import { Geist } from "next/font/google";
 import { cn } from "@/lib/utils";
+import ChristmasDecorations from "@/components/ui/ChristmasDecorations";
 
 const geist = Geist({subsets:['latin'],variable:'--font-sans'});
 
@@ -128,6 +129,10 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{
             __html: `
               (function() {
+                if (new Date().getMonth() === 11) {
+                  document.documentElement.dataset.season = 'christmas';
+                }
+
                 const savedTheme = localStorage.getItem('theme');
                 const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
                 const dark = savedTheme === 'dark' || (!savedTheme && systemPrefersDark);
@@ -143,6 +148,7 @@ export default function RootLayout({
         <JSONLD />
       </head>
       <body className="overflow-x-hidden" suppressHydrationWarning>
+        <ChristmasDecorations />
         <CursorWrapper />
         <Toaster position="top-right" />
         {children}
