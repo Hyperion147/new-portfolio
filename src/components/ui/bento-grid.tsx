@@ -62,7 +62,7 @@ export const BentoGridItem = ({
       ref={containerRef}
       onMouseEnter={handleMouseEnter}
       className={cn(
-        "row-span-1 relative group/bento p-4 bg-background border-2 border-dashed border-slate-300 dark:border-slate-700 justify-between flex flex-col",
+        "portfolio-card row-span-1 relative group/bento p-4 bg-background border-2 border-dashed border-slate-300 dark:border-slate-700 justify-between flex flex-col",
         className
       )}
     >
