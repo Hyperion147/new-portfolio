@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
-import ProjectsPageClient from "./ProjectsPageClient"
+import ProjectsPageClient from "./ProjectsPageClient";
+import Navbar from "@/components/utils/Navbar";
+import Footer from "@/components/sections/Footer";
+import MobilePageHeading from "@/components/utils/MobilePageHeading";
 
 const title = "Projects & Case Studies";
 const description =
@@ -44,5 +47,17 @@ export const metadata: Metadata = {
 };
 
 export default function ProjectsPage() {
-  return <ProjectsPageClient />;
+  return (
+    <div className="bg-background min-h-screen overflow-x-hidden transition-colors duration-500">
+      <div className="pt-4 md:pt-28 px-4 pb-28 max-w-7xl mx-auto">
+        <Navbar />
+        <h1 className="sr-only hidden md:block">Projects by Suryansu Singh</h1>
+        <MobilePageHeading eyebrow="selected work" title="Projects" />
+        <div className="space-y-12">
+          <ProjectsPageClient />
+        </div>
+        <Footer />
+      </div>
+    </div>
+  );
 }

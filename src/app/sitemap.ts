@@ -1,6 +1,5 @@
 import { MetadataRoute } from "next";
-import { projectInfo } from "@/constants/projectInfo";
-import { templateInfo } from "@/constants/templateInfo";
+import { projectInfo, templateInfo } from "@/constants/projectInfo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://www.suryansu.in";

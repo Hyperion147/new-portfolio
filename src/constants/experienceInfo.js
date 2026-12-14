@@ -11,7 +11,6 @@ export const experienceInfo = [
             "Built a React Native application that scans vehicle QR codes and enables encrypted real-time calling using WebRTC and Socket.IO."
         ],
         technologies: ["React", "Next.js", "TypeScript", "React Native", "TanStack Query", "GSAP", "MUI", "Zod", "Socket.IO", "WebRTC"],
-        type: "internship",
     },
     {
         id: 2,
@@ -25,6 +24,5 @@ export const experienceInfo = [
             "Implemented plant profiles and downloadable certificates recognizing users’ environmental contributions."
         ],
         technologies: ["React", "Tailwind CSS", "Supabase", "JavaScript", "Leaflet", "Three.js"],
-        type: "internship",
     },
 ];

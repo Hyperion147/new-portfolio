@@ -15,5 +15,3 @@ const getAge = (birthMonth, birthDay, birthYear, currentDate = new Date()) => {
 
 export const getSuryansuAge = (currentDate) =>
     getAge(7, 3, 2005, currentDate);
-
-export default getAge;
