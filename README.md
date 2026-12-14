@@ -29,8 +29,6 @@ The project is focused on frontend presentation, motion, and polish while still 
 - `TypeScript`
 - `Tailwind CSS 4`
 - `GSAP` and `motion` for animation
-- `shadcn`-style UI building blocks
-- `react-hot-toast`
 - `@calcom/embed-react`
 - `@vercel/analytics`
 
@@ -39,7 +37,7 @@ The project is focused on frontend presentation, motion, and polish while still 
 - Bento-grid based responsive layout
 - Desktop and mobile theme switching
 - Custom cursor experience
-- Lazy-loaded project section on the homepage
+- Lazy-loaded FragBasic gallery and workflow on the homepage
 - Animated GitHub contribution heatmap
 - Monkeytype profile integration
 - Project cards with image and video previews
@@ -51,6 +49,8 @@ The project is focused on frontend presentation, motion, and polish while still 
 
 ### Projects
 
+- `FragBasic` - FPS gear research catalog
+- `Tubmind` - private idea workspace
 - `Convergence UI` - dynamic OKLCH theming engine
 - `Green Panipat Mission` - plantation tracking platform
 - `Flora` - plantation/community app variant
@@ -62,7 +62,6 @@ The project is focused on frontend presentation, motion, and polish while still 
 
 - `Dashboard - React`
 - `Travel Website Template`
-- `Student Hub`
 
 ## Local Setup
 
@@ -75,7 +74,7 @@ pnpm install
 Create `.env`:
 
 ```env
-# Server-side Monkeytype profile (preferred)
+# Server-side Monkeytype profile
 MONKEY_API=https://api.monkeytype.com/
 MONKEY_USER=
 MONKEY_KEY=
@@ -85,9 +84,8 @@ GOOGLE_SITE_VERIFICATION=
 BING_SITE_VERIFICATION=
 ```
 
-The Monkeytype values fall back to the legacy `NEXT_PUBLIC_MONKEY_*` variables
-if the server-side ones are not set. Prefer the non-public names so the API key
-is never shipped to the browser.
+The Monkeytype variables are read exclusively on the server so the API key is
+never shipped to the browser.
 
 Start the dev server:
 
@@ -104,6 +102,7 @@ pnpm dev
 pnpm build
 pnpm start
 pnpm lint
+pnpm exec tsc --noEmit
 ```
 
 ## Project Structure
@@ -113,11 +112,11 @@ src/
   app/          Next.js routes and page-level entrypoints
   components/   sections, UI primitives, utilities
   constants/    project, template, and content metadata
+  lib/          shared utilities and data fetching
 public/         static images, videos, manifest, and media assets
 ```
 
 ## Notes
 
-- `FRONTEND_FLOW.md` contains extra project-side frontend notes.
 - The stats page depends on Monkeytype environment variables for live profile data.
 - GitHub contributions are fetched from an external contributions API at runtime.
