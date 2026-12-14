@@ -1,5 +1,3 @@
-"use client";
-
 import { useEffect, useState } from "react";
 
 const API_URL =
@@ -11,53 +9,42 @@ export interface GithubContributionDay {
     level: number;
 }
 
-export interface GithubContributionsData {
-    total: {
-        lastYear: number;
-        [range: string]: number;
-    };
+interface GithubContributionsData {
+    total: { lastYear: number };
     contributions: GithubContributionDay[];
 }
 
-// Shared fetch for the GitHub contributions API (last year).
-const useGithubContributions = () => {
-    const [data, setData] = useState<GithubContributionsData | null>(null);
-    const [loading, setLoading] = useState(true);
-
+export default function useGithubContributions() {
+    const [data, setData] = useState<GithubContributionsData | null>();
     useEffect(() => {
         const controller = new AbortController();
+        const { signal } = controller;
 
-        const fetchGithubData = async () => {
-            setLoading(true);
-
+        async function load() {
             try {
-                const res = await fetch(API_URL, {
-                    cache: "no-store",
-                    signal: controller.signal,
-                });
-                const githubData: GithubContributionsData = await res.json();
-                setData(githubData);
-            } catch (err) {
-                if (
-                    !(err instanceof DOMException) ||
-                    err.name !== "AbortError"
-                ) {
-                    console.error("Error fetching github data:", err);
-                    setData(null);
+                const res = await fetch(API_URL, { cache: "no-store", signal });
+                if (!res.ok) throw new Error(`GitHub contributions returned ${res.status}`);
+
+                const result: GithubContributionsData = await res.json();
+                if (!Number.isFinite(result?.total?.lastYear) ||
+                    !Array.isArray(result.contributions) ||
+                    !result.contributions.every(day =>
+                        typeof day?.date === "string" &&
+                        Number.isFinite(day.count) && Number.isInteger(day.level)
+                    )) {
+                    throw new Error("Invalid GitHub contributions data");
                 }
-            } finally {
-                if (!controller.signal.aborted) {
-                    setLoading(false);
-                }
+                if (!signal.aborted) setData(result);
+            } catch (error) {
+                if (signal.aborted) return;
+                console.error("Error fetching GitHub contributions:", error);
+                setData(null);
             }
-        };
+        }
 
-        fetchGithubData();
-
+        load();
         return () => controller.abort();
     }, []);
 
-    return { data, loading };
-};
-
-export default useGithubContributions;
+    return { data, loading: data === undefined };
+}

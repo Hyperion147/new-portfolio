@@ -1,8 +1,6 @@
 "use client";
-import { useState } from "react";
-import { useGSAP } from "@gsap/react";
+import { useEffect, useRef, useState } from "react";
 import ToggleDark from "./ToggleDark";
-import gsap from "gsap";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -42,46 +40,29 @@ const mobileMoreLinks = links.filter((link) => link.external);
 
 const Navbar = () => {
     const pathname = usePathname();
+    const moreButton = useRef<HTMLButtonElement>(null);
     const [moreOpen, setMoreOpen] = useState(false);
 
-    useGSAP(() => {
-        gsap.from(".desktop-nav", {
-            y: -18,
-            filter: "blur(8px)",
-            opacity: 0,
-            duration: 0.8,
-            ease: "power3.out",
-        });
-        gsap.to(".desktop-nav", {
-            duration: 0.8,
-            filter: "blur(0px)",
-            opacity: 1,
-        });
-        gsap.from(".mobile-nav", {
-            y: 18,
-            filter: "blur(8px)",
-            opacity: 0,
-            duration: 0.8,
-            ease: "power3.out",
-        });
-        gsap.to(".mobile-nav", {
-            duration: 0.8,
-            filter: "blur(0px)",
-            opacity: 1,
-        });
-        gsap.to(".linkers", {
-            y: 0,
-            opacity: 1,
-            stagger: 0.05,
-            duration: 0.6,
-            ease: "power2.out",
-        });
-    });
+    useEffect(() => {
+        const system = window.matchMedia("(prefers-color-scheme: dark)");
+        const followSystem = () => {
+            try {
+                if (localStorage.getItem("theme")) return;
+            } catch {
+                // Keep the current selection when storage is unavailable.
+                return;
+            }
+            document.documentElement.classList.toggle("dark", system.matches);
+        };
+
+        system.addEventListener("change", followSystem);
+        return () => system.removeEventListener("change", followSystem);
+    }, []);
 
     return (
         <>
-            <nav className="desktop-nav fixed left-1/2 top-5 z-50 hidden  -translate-x-1/2 rounded-md border border-slate-300/70 bg-background/72 text-slate-900 shadow-[0_12px_34px_rgba(15,23,42,0.1)] backdrop-blur-md dark:border-slate-700/70 dark:text-white md:block">
-                <div className="flex items-center justify-between gap-6 w-[min(90vw,64rem)]  px-4 py-3">
+            <nav className="desktop-nav animate-enter-blur-down fixed inset-x-0 top-5 z-50 mx-auto hidden w-[min(90vw,64rem)] rounded-md border border-slate-300/70 bg-background/72 text-slate-900 shadow-[0_12px_34px_rgba(15,23,42,0.1)] backdrop-blur-md dark:border-slate-700/70 dark:text-white md:block">
+                <div className="flex w-full items-center justify-between gap-6 px-4 py-3">
                     <Link
                         href="/"
                         className="whitespace-nowrap text-xl font-medium"
@@ -92,12 +73,8 @@ const Navbar = () => {
 
                     <div className="flex items-center gap-5 lg:gap-7">
                         {links.slice(1).map((link) => {
-                            const active =
-                                !link.external &&
-                                (pathname === link.href ||
-                                    (link.href !== "/" &&
-                                        pathname.startsWith(link.href)));
-                            const className = `linkers translate-y-2 opacity-0 text-sm font-bold transition-colors duration-200 ${
+                            const active = pathname === link.href;
+                            const className = `animate-enter-fade-up [--enter-y:8px] text-sm font-bold transition-colors duration-200 ${
                                 active
                                     ? "text-slate-950 dark:text-white"
                                     : "text-slate-600 hover:text-slate-950 dark:text-slate-300 dark:hover:text-white"
@@ -117,6 +94,7 @@ const Navbar = () => {
                                 <Link
                                     key={link.href}
                                     href={link.href}
+                                    aria-current={active ? "page" : undefined}
                                     className={className}
                                 >
                                     {link.label}
@@ -124,7 +102,7 @@ const Navbar = () => {
                             );
                         })}
 
-                        <div className="linkers shrink-0 translate-y-2 opacity-0">
+                        <div className="shrink-0 animate-enter-fade-up [--enter-y:8px] [--enter-delay:120ms]">
                             <ToggleDark />
                         </div>
                     </div>
@@ -137,7 +115,13 @@ const Navbar = () => {
             />
             <nav
                 aria-label="Mobile navigation"
-                className="mobile-nav fixed bottom-3 left-1/2 z-50 w-[calc(100%-1rem)] max-w-md -translate-x-1/2 text-slate-900 dark:text-white md:hidden"
+                onKeyDown={(event) => {
+                    if (event.key === "Escape" && moreOpen) {
+                        setMoreOpen(false);
+                        moreButton.current?.focus();
+                    }
+                }}
+                className="mobile-nav animate-enter-blur-up [--enter-y:18px] [--enter-blur:8px] [--enter-duration:0.8s] fixed inset-x-2 bottom-3 z-50 mx-auto w-auto max-w-md text-slate-900 dark:text-white md:hidden"
             >
                 {moreOpen && (
                     <div
@@ -177,11 +161,8 @@ const Navbar = () => {
                 <div className="grid grid-cols-4 items-center gap-1 rounded-2xl border border-slate-300/70 bg-background/88 p-1.5 shadow-[0_14px_44px_rgba(15,23,42,0.16)] backdrop-blur-2xl dark:border-slate-700/70">
                     {mobileLinks.map((link) => {
                         const Icon = link.Icon;
-                        const active =
-                            (pathname === link.href ||
-                                (link.href !== "/" &&
-                                    pathname.startsWith(link.href)));
-                        const className = `linkers flex h-12 min-w-0 translate-y-2 flex-col items-center justify-center gap-0.5 rounded-xl opacity-0 transition-colors duration-200 focus-visible:outline-none ${
+                        const active = pathname === link.href;
+                        const className = `flex h-12 min-w-0 flex-col items-center justify-center gap-0.5 rounded-xl transition-colors duration-200 focus-visible:outline-none ${
                             active
                                 ? "bg-slate-900 text-white shadow-[0_4px_14px_rgba(15,23,42,0.16)] dark:bg-white dark:text-slate-950"
                                 : "text-slate-500 hover:bg-slate-100 hover:text-slate-950 focus-visible:bg-slate-100 focus-visible:text-slate-950 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white dark:focus-visible:bg-slate-800 dark:focus-visible:text-white"
@@ -204,13 +185,14 @@ const Navbar = () => {
 
                     <button
                         type="button"
-                        className={`linkers flex h-12 min-w-0 translate-y-2 flex-col items-center justify-center gap-0.5 rounded-xl opacity-0 transition-colors focus-visible:outline-none ${
+                        className={`flex h-12 min-w-0 flex-col items-center justify-center gap-0.5 rounded-xl transition-colors focus-visible:outline-2 focus-visible:outline-primary ${
                             moreOpen
                                 ? "bg-slate-200 text-slate-950 dark:bg-slate-700 dark:text-white"
                                 : "text-slate-500 hover:bg-slate-100 hover:text-slate-950 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white"
                         }`}
+                        ref={moreButton}
                         aria-expanded={moreOpen}
-                        aria-controls="mobile-more-menu"
+                        aria-controls={moreOpen ? "mobile-more-menu" : undefined}
                         onClick={() => setMoreOpen((open) => !open)}
                     >
                         <FiMoreHorizontal className="size-4" aria-hidden="true" />

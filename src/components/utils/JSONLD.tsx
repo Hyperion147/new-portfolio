@@ -1,4 +1,3 @@
-import React from "react";
 import { educationInfo } from "@/constants/educationInfo";
 
 const baseUrl = "https://www.suryansu.in";
