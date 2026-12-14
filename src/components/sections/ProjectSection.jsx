@@ -1,23 +1,12 @@
-"use client";
-import gsap from "gsap";
-import { useGSAP } from "@gsap/react";
-import HighlightedProject from "../utils/HighlightedProject";
 import Link from "next/link";
 import { MdKeyboardArrowRight } from "react-icons/md";
+import HighlightedProject from "../utils/HighlightedProject";
 
 const ProjectSection = () => {
-    useGSAP(() => {
-        gsap.from("#projects", {
-            y: 100,
-            filter: "blur(15px)",
-            duration: 1
-        });
-    });
-
     return (
         <section
             id="projects"
-            className="text-gray-500 text-center w-full max-w-full md:max-w-5xl mx-auto h-full md:p-4 group"
+            className="animate-enter-blur-up [--enter-y:60px] [--enter-blur:15px] [--enter-duration:1s] text-gray-500 text-center w-full max-w-full md:max-w-5xl mx-auto h-full md:p-4 group"
         >
             <h2 className="sr-only">Featured Project</h2>
             <article className="mx-auto w-full mb-4">
