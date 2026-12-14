@@ -117,8 +117,11 @@ html[data-season] .portfolio-card {
     border-color: var(--border);
 }
 
-html[data-season] .portfolio-card > .corner-line {
-    background-color: var(--season-trim);
+.portfolio-card > .corner-line {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-color: var(--season-trim, currentColor);
 }
 
 html[data-season] .desktop-nav {
@@ -173,6 +176,8 @@ html[data-season="post-monsoon"] .seasonal-atmosphere::before {
     top: -2rem;
     left: var(--particle-x);
     pointer-events: none;
+    animation-duration: var(--duration);
+    animation-delay: calc(var(--duration) * var(--particle-phase));
     animation-timing-function: linear;
     animation-iteration-count: infinite;
 }
@@ -186,8 +191,6 @@ html[data-season="spring"] .seasonal-particle:nth-child(-n + 12) {
     background: linear-gradient(135deg, color-mix(in srgb, var(--season-particle), white 45%), var(--season-particle));
     opacity: 0.55;
     animation-name: seasonal-petals;
-    animation-duration: var(--duration);
-    animation-delay: calc(var(--duration) * var(--particle-phase));
 }
 
 html[data-season="monsoon"] .seasonal-particle {
@@ -198,8 +201,6 @@ html[data-season="monsoon"] .seasonal-particle {
     background: linear-gradient(transparent, var(--season-particle));
     opacity: 0.45;
     animation-name: seasonal-rain;
-    animation-duration: var(--duration);
-    animation-delay: calc(var(--duration) * var(--particle-phase));
 }
 
 @keyframes seasonal-fog {

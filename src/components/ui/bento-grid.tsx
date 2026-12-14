@@ -1,90 +1,36 @@
-import { cn } from "@/components/utils/Utils";
-import { useRef } from "react";
-import gsap from "gsap";
-import { useGSAP } from "@gsap/react";
+import { cn } from "@/lib/utils";
 
-export const BentoGrid = ({
-  className,
-  children,
-}: {
+interface BentoProps {
   className?: string;
-  children?: React.ReactNode;
-}) => {
+  children: React.ReactNode;
+}
+
+export function BentoGrid({ className, children }: BentoProps) {
   return (
     <div
       className={cn(
-        "grid md:auto-rows-[18rem] grid-cols-1 md:grid-cols-3 gap-4 max-w-7xl mx-auto ",
+        "grid md:auto-rows-[18rem] grid-cols-1 md:grid-cols-3 gap-4 max-w-7xl mx-auto",
         className
       )}
     >
       {children}
     </div>
   );
-};
+}
 
-export const BentoGridItem = ({
-  className,
-  title,
-  description,
-  header,
-  icon,
-  noSlide,
-}: {
-  className?: string;
-  title?: string | React.ReactNode;
-  description?: string | React.ReactNode;
-  header?: React.ReactNode;
-  icon?: React.ReactNode;
-  noSlide?: boolean;
-}) => {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const { contextSafe } = useGSAP({ scope: containerRef });
-
-  const handleMouseEnter = contextSafe(() => {
-    gsap.fromTo(
-      ".corner-line",
-      { opacity: 1 },
-      {
-        opacity: 0.2, // Pulse down to 20% opacity
-        duration: 0.1,
-        ease: "power2.inOut",
-        yoyo: true,
-        repeat: 5,
-        onComplete: () => {
-          gsap.set(".corner-line", { opacity: 1 });
-        },
-      }
-    );
-  });
-
+export function BentoGridItem({ className, children }: BentoProps) {
   return (
     <div
-      ref={containerRef}
-      onMouseEnter={handleMouseEnter}
       className={cn(
-        "portfolio-card row-span-1 relative group/bento p-4 bg-background border-2 border-dashed border-slate-300 dark:border-slate-700 justify-between flex flex-col",
+        "portfolio-card row-span-1 relative p-4 bg-background border-2 border-dashed border-slate-300 dark:border-slate-700 justify-between flex flex-col",
         className
       )}
     >
-      <div className="corner-line bg-slate-800 dark:bg-white -top-[2px] -left-[2px] h-[2px] w-2 absolute" />
-      <div className="corner-line bg-slate-800 dark:bg-white -top-[2px] -left-[2px] h-2 w-[2px] absolute" />
-      <div className="corner-line bg-slate-800 dark:bg-white -top-[2px] -right-[2px] h-[2px] w-2 absolute" />
-      <div className="corner-line bg-slate-800 dark:bg-white -top-[2px] -right-[2px] h-2 w-[2px] absolute" />
-      <div className="corner-line bg-slate-800 dark:bg-white -bottom-[2px] -left-[2px] h-[2px] w-2 absolute" />
-      <div className="corner-line bg-slate-800 dark:bg-white -bottom-[2px] -left-[2px] h-2 w-[2px] absolute" />
-      <div className="corner-line bg-slate-800 dark:bg-white -bottom-[2px] -right-[2px] h-[2px] w-2 absolute" />
-      <div className="corner-line bg-slate-800 dark:bg-white -bottom-[2px] -right-[2px] h-2 w-[2px] absolute" />
-
-      {header}
-      <div className={cn("transition duration-200", !noSlide && "group-hover/bento:translate-x-2")}>
-        {icon}
-        <div className="font-sans font-bold text-neutral-600 dark:text-neutral-200">
-          {title}
-        </div>
-        <div className="font-sans font-normal text-neutral-600 dark:text-neutral-300 text-xs">
-          {description}
-        </div>
-      </div>
+      <span className="corner-line -top-0.5 -left-0.5 border-t-2 border-l-2" />
+      <span className="corner-line -top-0.5 -right-0.5 border-t-2 border-r-2" />
+      <span className="corner-line -bottom-0.5 -left-0.5 border-b-2 border-l-2" />
+      <span className="corner-line -bottom-0.5 -right-0.5 border-b-2 border-r-2" />
+      {children}
     </div>
   );
-};
+}

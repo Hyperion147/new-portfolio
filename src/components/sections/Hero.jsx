@@ -1,76 +1,51 @@
-"use client";
-
 import Image from "next/image";
-import { useGSAP } from "@gsap/react";
-import TrueFocus from "@/components/ui/text-track";
 import { getSuryansuAge } from "@/lib/getAge";
-import gsap from "gsap";
 
 const Hero = () => {
-    useGSAP(() => {
-        gsap.from(".hero-profile", {
-            y: 14,
-            duration: 1,
-            filter: "blur(12px)",
-            opacity: 0,
-            ease: "power3.out",
-        });
-        gsap.from(".hero-copy", {
-            y: 18,
-            opacity: 0,
-            filter: "blur(10px)",
-            duration: 0.9,
-            stagger: 0.08,
-            ease: "power3.out",
-        });
-    });
-
     return (
         <section
             id="home"
             className="flex h-full flex-col justify-between gap-4 text-slate-900 dark:text-white p-4"
         >
             <div className="flex items-start gap-6">
-                <div className="hero-profile relative h-24 w-24 shrink-0 overflow-hidden border-2 border-dashed border-slate-300 bg-slate-200 shadow-[7px_7px_0_rgba(15,23,42,0.08)] dark:border-slate-700 dark:bg-slate-800 dark:shadow-[7px_7px_0_rgba(226,232,240,0.05)]">
+                <div className="animate-enter-blur-up [--enter-y:14px] [--enter-duration:1s] relative h-24 w-24 shrink-0 overflow-hidden border-2 border-dashed border-slate-300 bg-slate-200 shadow-[7px_7px_0_rgba(15,23,42,0.08)] dark:border-slate-700 dark:bg-slate-800 dark:shadow-[7px_7px_0_rgba(226,232,240,0.05)]">
                     <Image
                         src="/profile.jpg"
                         alt="Suryansu Singh"
                         fill
+                        priority
                         sizes="96px"
                         className="object-cover"
                     />
                 </div>
 
                 <div className="min-w-0">
-                    <h1 className="hero-copy text-3xl font-semibold leading-tight text-slate-950 dark:text-white">
+                    <h1 className="animate-enter-blur-up [--enter-y:18px] [--enter-blur:10px] text-3xl font-semibold leading-tight text-slate-950 dark:text-white">
                         Suryansu Singh
                         <span className="sr-only"> — Fullstack Developer</span>
                     </h1>
-                    <p className="hero-copy text-lg font-medium text-slate-700 dark:text-slate-300">
+                    <p className="animate-enter-blur-up [--enter-y:18px] [--enter-blur:10px] [--enter-delay:80ms] text-lg font-medium text-slate-700 dark:text-slate-300">
                         {getSuryansuAge()}{" "}
                         <span className="text-sm">| Fullstack Developer</span>
                     </p>
-                    <div className="hero-copy flex items-center gap-2 text-sm font-medium mt-2">
+                    <div className="animate-enter-blur-up [--enter-y:18px] [--enter-blur:10px] [--enter-delay:160ms] flex items-center gap-2 text-sm font-medium mt-2">
                         <span className="flex gap-1">
                             available for
-                            <TrueFocus
-                                sentence="work freelance"
-                                manualMode={false}
-                                blurAmount={3}
-                                animationDuration={0.6}
-                                pauseBetweenAnimations={1}
-                            />
+                            <span className="availability flex flex-wrap items-center justify-center gap-1 select-none">
+                                <span>work</span>
+                                <span>freelance</span>
+                            </span>
                         </span>
                     </div>
                 </div>
             </div>
 
             <div>
-                <p className="hero-copy pixeltext text-xl text-slate-800 dark:text-slate-100">
+                <p className="animate-enter-blur-up [--enter-y:18px] [--enter-blur:10px] [--enter-delay:240ms] pixeltext text-xl text-slate-800 dark:text-slate-100">
                     Part time student, full time builder
                 </p>
                 <p
-                    className="hero-copy mt-2 max-w-2xl text-sm leading-6 text-slate-600 dark:text-slate-300"
+                    className="animate-enter-blur-up [--enter-y:18px] [--enter-blur:10px] [--enter-delay:320ms] mt-2 max-w-2xl text-sm leading-6 text-slate-600 dark:text-slate-300"
                     aria-label="Introduction"
                 >
                     I build fast, polished web experiences that feel good to use

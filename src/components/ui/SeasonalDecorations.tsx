@@ -1,5 +1,3 @@
-"use client";
-
 import { Suspense, type CSSProperties } from "react";
 import SeasonPreview from "./SeasonPreview";
 import "./seasons.css";

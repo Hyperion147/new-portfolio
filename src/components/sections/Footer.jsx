@@ -1,24 +1,35 @@
 "use client";
 
-import { useState } from "react";
-import { motion } from "framer-motion";
+import { useState, useSyncExternalStore } from "react";
 import Image from "next/image";
-import { cn } from "@/lib/utils";
+
+const clock = new Intl.DateTimeFormat("en-IN", {
+    timeZone: "Asia/Kolkata",
+    timeStyle: "short",
+});
+
+function subscribeToClock(onChange) {
+    let timer;
+    function schedule() {
+        timer = setTimeout(() => {
+            onChange();
+            schedule();
+        }, 60_000 - (Date.now() % 60_000));
+    }
+
+    schedule();
+    return () => clearTimeout(timer);
+}
 
 const Footer = () => {
     const [hoveredItem, setHoveredItem] = useState(false);
 
-    const istTime = new Date().toLocaleString("en-IN", {
-        timeZone: "Asia/Kolkata",
-        timeStyle: "short",
-    });
+    const istTime = useSyncExternalStore(subscribeToClock, () => clock.format(), () => "");
+
     return (
         <footer className="lg:mx-28 mx-0 [--pattern-color:var(--color-gray-500)]/20 mt-4">
             <div
-                className={cn(
-                    "shadow-sm h-16 w-full shadow-black/10",
-                    "bg-[repeating-linear-gradient(-45deg,var(--pattern-color)_0,var(--pattern-color)_1px,transparent_0,transparent_50%)]",
-                )}
+                className="shadow-sm h-16 w-full shadow-black/10 bg-[repeating-linear-gradient(-45deg,var(--pattern-color)_0,var(--pattern-color)_1px,transparent_0,transparent_50%)]"
                 style={{ backgroundSize: "8px 8px" }}
             >
                 <div className="flex md:flex-row flex-col justify-between pt-2 md:pt-4 px-4">
@@ -32,23 +43,11 @@ const Footer = () => {
                             onMouseLeave={() => setHoveredItem(false)}
                         >
                             {hoveredItem && (
-                                <motion.a
+                                <a
                                     href="https://x.com/suryansu87"
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="absolute bottom-6 left-1/2 z-40 flex w-48 -translate-x-1/2 items-center gap-2 rounded-md border border-gray-300 px-2 py-2 dark:text-white backdrop-blur-2xl"
-                                    initial={{ opacity: 0, y: 20 }}
-                                    animate={{
-                                        opacity: 1,
-                                        y: 0,
-                                        scale: 1,
-                                        transition: {
-                                            type: "spring",
-                                            stiffness: 300,
-                                            damping: 10,
-                                        },
-                                    }}
-                                    exit={{ opacity: 0, y: 20 }}
+                                    className="animate-enter-fade-up [--enter-y:10px] [--enter-duration:0.2s] absolute bottom-6 left-1/2 z-40 flex w-48 -translate-x-1/2 items-center gap-2 rounded-md border border-gray-300 px-2 py-2 dark:text-white backdrop-blur-2xl"
                                 >
                                     <Image
                                         src="/profile.jpg"
@@ -63,7 +62,7 @@ const Footer = () => {
                                             Part Time College ~ Full time dev
                                         </p>
                                     </div>
-                                </motion.a>
+                                </a>
                             )}
                             <a
                                 href="https://x.com/suryansu87"

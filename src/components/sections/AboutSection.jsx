@@ -1,24 +1,6 @@
-"use client";
-
-import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { educationInfo } from "@/constants/educationInfo";
 
-gsap.registerPlugin(ScrollTrigger);
-
 const AboutSection = () => {
-  useGSAP(() => {
-    gsap.from(".about-copy", {
-      y: 18,
-      duration: 0.8,
-      filter: "blur(8px)",
-      opacity: 0,
-      stagger: 0.08,
-      ease: "power3.out",
-    });
-  });
-
   return (
     <section
       id="about"
@@ -26,7 +8,7 @@ const AboutSection = () => {
     >
       <div className="grid w-full gap-6 md:items-start">
         <h2 className="sr-only">Education Snapshot</h2>
-        <div className="about-copy space-y-3">
+        <div className="animate-enter-blur-up [--enter-y:18px] [--enter-blur:8px] [--enter-duration:0.8s] space-y-3">
           {educationInfo.map((edu) => (
             <div key={edu.id} className="border-b border-dashed border-slate-300 pb-3 last:border-b-0 last:pb-0 dark:border-slate-700">
               <div className="flex items-start justify-between gap-4">

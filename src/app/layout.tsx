@@ -1,16 +1,17 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/react";
-import { Toaster } from "react-hot-toast";
 import JSONLD from "@/components/utils/JSONLD";
-import CursorWrapper from "@/components/ui/CursorWrapper";
-import { Geist } from "next/font/google";
-import { cn } from "@/lib/utils";
+import Cursor from "@/components/ui/Cursor";
+import { Geist, Pixelify_Sans, Roboto_Flex, Space_Mono } from "next/font/google";
 import ChristmasDecorations from "@/components/ui/ChristmasDecorations";
 import SeasonalDecorations from "@/components/ui/SeasonalDecorations";
 import { previewMonthParam, seasonMonthFormat, seasonsByMonth } from "@/lib/season";
 
-const geist = Geist({subsets:['latin'],variable:'--font-sans'});
+const geist = Geist({ subsets: ["latin"], variable: "--font-sans" });
+const robotoFlex = Roboto_Flex({ subsets: ["latin"], variable: "--font-roboto-flex" });
+const spaceMono = Space_Mono({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-space-mono" });
+const pixelifySans = Pixelify_Sans({ subsets: ["latin"], variable: "--font-pixelify-sans" });
 
 const googleSiteVerification = process.env.GOOGLE_SITE_VERIFICATION;
 const bingSiteVerification = process.env.BING_SITE_VERIFICATION;
@@ -123,7 +124,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={cn("font-sans", geist.variable)}
+      className={`font-sans ${geist.variable} ${robotoFlex.variable} ${spaceMono.variable} ${pixelifySans.variable}`}
       suppressHydrationWarning
     >
       <head>
@@ -136,14 +137,10 @@ export default function RootLayout({
                 const seasons = ${JSON.stringify(seasonsByMonth)};
                 document.documentElement.dataset.season = seasons[previewMonth - 1] ?? seasons[Number(month) - 1];
 
-                const savedTheme = localStorage.getItem('theme');
+                let savedTheme;
+                try { savedTheme = localStorage.getItem('theme'); } catch {}
                 const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-                const dark = savedTheme === 'dark' || (!savedTheme && systemPrefersDark);
-                if (dark) {
-                  document.documentElement.classList.add('dark');
-                } else {
-                  document.documentElement.classList.remove('dark');
-                }
+                document.documentElement.classList.toggle('dark', savedTheme === 'dark' || (!savedTheme && systemPrefersDark));
               })();
             `,
           }}
@@ -153,8 +150,7 @@ export default function RootLayout({
       <body className="overflow-x-hidden" suppressHydrationWarning>
         <SeasonalDecorations />
         <ChristmasDecorations />
-        <CursorWrapper />
-        <Toaster position="top-right" />
+        <Cursor />
         {children}
         <Analytics />
       </body>

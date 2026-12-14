@@ -1,56 +1,52 @@
+import "server-only";
+
 export interface PersonalBestEntry {
   acc: number;
   consistency: number;
-  difficulty: string;
-  lazyMode: boolean;
-  language: string;
-  punctuation: boolean;
-  numbers: boolean;
   raw: number;
   wpm: number;
-  timestamp: number;
 }
 
 export interface MonkeyProfile {
-  name: string;
-  xp: number;
   isPremium: boolean;
-  streak: number;
-  maxStreak: number;
   typingStats: {
     completedTests: number;
-    startedTests: number;
     timeTyping: number;
   };
   personalBests: {
-    time: { [mode2: string]: PersonalBestEntry[] };
-    words: { [mode2: string]: PersonalBestEntry[] };
-  };
-  allTimeLbs: {
-    time: {
-      [lang: string]: {
-        [mode2: string]: { rank: number; count: number };
-      };
-    };
-  };
-  details?: {
-    bio?: string;
-    keyboard?: string;
+    time: Record<string, PersonalBestEntry[]>;
+    words: Record<string, PersonalBestEntry[]>;
   };
 }
 
-export async function getMonkeyProfile(): Promise<MonkeyProfile | null> {
-  const api = process.env.MONKEY_API ?? process.env.NEXT_PUBLIC_MONKEY_API;
-  const user = process.env.MONKEY_USER ?? process.env.NEXT_PUBLIC_MONKEY_USER;
-  const key = process.env.MONKEY_KEY ?? process.env.NEXT_PUBLIC_MONKEY_KEY;
+function sanitizeEntries(entries: unknown): PersonalBestEntry[] {
+  if (!Array.isArray(entries)) return [];
+  return entries
+    .filter(
+      (entry): entry is PersonalBestEntry =>
+        typeof entry === "object" &&
+        entry !== null &&
+        Number.isFinite(entry.wpm) &&
+        Number.isFinite(entry.acc) &&
+        Number.isFinite(entry.raw) &&
+        Number.isFinite(entry.consistency),
+    )
+    .map(({ acc, consistency, raw, wpm }) => ({ acc, consistency, raw, wpm }));
+}
 
-  if (!api || !user || !key) {
+export const monkeyUser = process.env.MONKEY_USER;
+
+export async function getMonkeyProfile(): Promise<MonkeyProfile | null> {
+  const api = process.env.MONKEY_API;
+  const key = process.env.MONKEY_KEY;
+
+  if (!api || !monkeyUser || !key) {
     return null;
   }
 
   try {
     const res = await fetch(
-      `${api.replace(/\/$/, "")}/users/${user}/profile`,
+      `${api.replace(/\/$/, "")}/users/${encodeURIComponent(monkeyUser)}/profile`,
       {
         headers: {
           Authorization: `ApeKey ${key}`,
@@ -63,8 +59,28 @@ export async function getMonkeyProfile(): Promise<MonkeyProfile | null> {
       return null;
     }
 
-    const json = await res.json();
-    return json?.data ?? null;
+    const { data } = await res.json();
+    const stats = data?.typingStats;
+    if (!Number.isFinite(stats?.completedTests) || !Number.isFinite(stats?.timeTyping)) {
+      return null;
+    }
+
+    return {
+      isPremium: Boolean(data?.isPremium),
+      typingStats: {
+        completedTests: stats.completedTests,
+        timeTyping: stats.timeTyping,
+      },
+      personalBests: {
+        time: {
+          "15": sanitizeEntries(data?.personalBests?.time?.["15"]),
+          "60": sanitizeEntries(data?.personalBests?.time?.["60"]),
+        },
+        words: {
+          "10": sanitizeEntries(data?.personalBests?.words?.["10"]),
+        },
+      },
+    };
   } catch {
     return null;
   }
