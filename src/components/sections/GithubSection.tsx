@@ -21,7 +21,7 @@ const ContributionSquare = memo(function ContributionSquare({ day, onHover }: {
 }) {
   return (
     <div
-      className={`contribution-square w-[12px] h-[12px] rounded-[2px] ${levelColors[day.level] ?? levelColors[0]} cursor-pointer transition-all duration-200 border border-black/10 dark:border-white/10 hover:scale-110 hover:z-10`}
+      className={`contribution-square w-[12px] h-[12px] rounded-[2px] ${levelColors[day.level] ?? levelColors[0]} cursor-pointer transition-[scale] duration-200 border border-black/10 dark:border-white/10 hover:scale-110 hover:z-10`}
       onMouseEnter={() => onHover(day)}
     />
   );
@@ -35,11 +35,7 @@ const GithubSection = () => {
 
   useGSAP(
     () => {
-      if (!loading && data) {
-        gsap.set([".github-title", ".github-stats-item", ".contribution-square"], {
-          clearProps: "all",
-        });
-
+      if (data && !reducedMotion) {
         const tl = gsap.timeline();
         tl.from(".github-title", {
           opacity: 0,
@@ -52,15 +48,14 @@ const GithubSection = () => {
             { opacity: 0, scale: 0.9, stagger: 0.1, duration: 0.5 },
             "-=0.5"
           )
-          .from(
+          .fromTo(
             ".contribution-square",
+            { opacity: 0, scale: 0 },
             {
-              opacity: 0,
-              scale: 0,
-              stagger: {
-                each: 0.002,
-                from: "start",
-              },
+              opacity: 1,
+              scale: 1,
+              clearProps: "opacity,transform",
+              stagger: 0.002,
               duration: 0.4,
               ease: "back.out(1.7)",
             },
@@ -68,7 +63,7 @@ const GithubSection = () => {
           );
       }
     },
-    { scope: containerRef, dependencies: [loading, data], revertOnUpdate: true }
+    { scope: containerRef, dependencies: [data, reducedMotion], revertOnUpdate: true }
   );
 
   if (loading) {
